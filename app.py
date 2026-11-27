@@ -1,8 +1,5 @@
 
 import streamlit as st
-
-st.title("Testing Original App")
-st.write("The app script is executing!")
 import io
 from contextlib import redirect_stdout
 
@@ -10,17 +7,15 @@ from core.parser import infix_to_postfix
 from core.tree import build_tree, display_tree
 from core.evaluator import evaluate_tree
 
-# Page settings
+
 st.set_page_config(
     page_title="Observatory Expression Evaluator",
     page_icon="🔭",
     layout="wide"
 )
 
-# Title
 st.title("🔭 The Observatory's Expression Evaluator")
 st.write("Explore how mathematical expressions are parsed and evaluated.")
-
 st.divider()
 
 # Expression input
@@ -118,17 +113,17 @@ if st.button("🚀 Evaluate Expression", type="primary"):
         # Parser trace
         st.subheader("🔍 Parser Trace")
 
-        st.dataframe(
-            [
-                {
-                    "Token": item["token"],
-                    "Stack": " ".join(item["stack"]),
-                    "Output": " ".join(item["output"])
-                }
-                for item in parser_trace
-            ],
-            use_container_width=True
-        )
+       st.dataframe(
+    [
+        {
+            "Token": item["token"],
+            "Stack": " ".join(item["stack"]),
+            "Output": " ".join(item["output"])
+        }
+        for item in parser_trace
+    ],
+    width="stretch"
+)
 
     except (ValueError, ZeroDivisionError, IndexError) as error:
 
