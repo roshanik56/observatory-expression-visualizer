@@ -111,20 +111,20 @@ if st.button("🚀 Evaluate Expression", type="primary"):
             st.write(f"{step_number}. {step}")
 
         # Parser trace
+                # Parser trace
         st.subheader("🔍 Parser Trace")
 
-       st.dataframe(
-    [
-        {
-            "Token": item["token"],
-            "Stack": " ".join(item["stack"]),
-            "Output": " ".join(item["output"])
-        }
-        for item in parser_trace
-    ],
-    width="stretch"
-)
-
+        st.dataframe(
+            [
+                {
+                    "Token": item["token"],
+                    "Stack": " ".join(item["stack"]),
+                    "Output": " ".join(item["output"])
+                }
+                for item in parser_trace
+            ],
+            width="stretch"
+        )
     except (ValueError, ZeroDivisionError, IndexError) as error:
 
         st.error(f"Error: {error}")
